@@ -21,7 +21,43 @@ async function getHash(key: string): Promise<Record<string, number>> {
   }
 }
 
-export default async function handler() {
+// Admin-only: same signed "admin_token" cookie that /api/admin-login sets and
+// /api/admin-verify checks (HMAC-SHA256 of "admin:<timestamp>", valid 24 hours).
+async function isAdmin(req: Request): Promise<boolean> {
+  const secret = process.env.ADMIN_SECRET || process.env.ADMIN_PASSWORD || "";
+  if (!secret) return false;
+  const match = (req.headers.get("cookie") ?? "").match(/(?:^|;\s*)admin_token=([^;]+)/);
+  const token = match?.[1] ?? "";
+  const lastDot = token.lastIndexOf(".");
+  if (lastDot === -1) return false;
+  const payload = token.slice(0, lastDot);
+  const hex = token.slice(lastDot + 1);
+  const ts = parseInt(payload.split(":")[1] ?? "0", 10);
+  if (!payload.startsWith("admin:") || !(Date.now() - ts <= 1000 * 60 * 60 * 24)) return false;
+  try {
+    const key = await crypto.subtle.importKey(
+      "raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"],
+    );
+    const sig = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(payload)));
+    const expected = Array.from(sig).map((b) => b.toString(16).padStart(2, "0")).join("");
+    if (expected.length !== hex.length) return false;
+    let diff = 0; // constant-time compare
+    for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ hex.charCodeAt(i);
+    return diff === 0;
+  } catch {
+    return false;
+  }
+}
+
+export default async function handler(req: Request) {
+  // Business numbers (clicks, views, countries, funnel): only for a logged-in admin.
+  if (!(await isAdmin(req))) {
+    return new Response(JSON.stringify({ error: "Unauthorized" }), {
+      status: 401,
+      headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+    });
+  }
+
   const [
     breakoutClicks, kleinClicks, kastClicks,
     breakoutViews, kleinViews, kastViews,
@@ -98,7 +134,6 @@ export default async function handler() {
       headers: {
         "Content-Type": "application/json",
         "Cache-Control": "no-store",
-        "Access-Control-Allow-Origin": "*",
       },
     }
   );
