@@ -12,13 +12,14 @@ export function Footer() {
             durable skill.
           </p>
         </div>
-        <nav className="flex flex-wrap gap-6 md:justify-center text-sm text-[color:var(--color-muted-foreground)]">
+        {/* py-2 makes each link an easy tap target on phones (at least 24px tall). */}
+        <nav className="flex flex-wrap gap-x-6 gap-y-0 md:justify-center text-sm text-[color:var(--color-muted-foreground)]">
           {NAV_LINKS.map((l) => (
             <a
               key={l.href}
               href={l.href}
               {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="hover:text-foreground transition"
+              className="inline-block py-2 hover:text-foreground transition"
             >
               {l.label}
             </a>
@@ -26,9 +27,9 @@ export function Footer() {
         </nav>
         <div className="text-sm text-[color:var(--color-muted-foreground)] md:text-right">
           © {new Date().getFullYear()} Cassius Cuvée. All rights reserved.
-          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 md:justify-end">
-            <a href="/privacy" className="hover:text-foreground transition text-xs">Privacy Policy</a>
-            <a href="/terms" className="hover:text-foreground transition text-xs">Terms and Conditions</a>
+          <div className="mt-2 flex flex-wrap gap-x-4 md:justify-end">
+            <a href="/privacy" className="inline-block py-1.5 hover:text-foreground transition text-xs">Privacy Policy</a>
+            <a href="/terms" className="inline-block py-1.5 hover:text-foreground transition text-xs">Terms and Conditions</a>
           </div>
         </div>
       </div>

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Footer } from "@/components/landing/Footer";
 import cassiusLogo from "@/assets/cassius-cuvee-logo.png";
 import cassiusNavLogo from "@/assets/CassiusLogo.webp";
-import cassiusHero from "@/assets/cassius-hero-blog.png";
+import cassiusHero from "@/assets/cassius-hero-blog.webp";
 import { NAV_LINKS } from "@/content/landing";
 import { StarterKitDialog } from "@/components/landing/StarterKitDialog";
 
@@ -295,8 +295,10 @@ function BlogPage() {
       <main className="mx-auto max-w-6xl px-4 md:px-6 py-8 md:py-12">
 
         {/* Loading */}
+        {/* Full-screen tall while loading, so the footer stays below the fold and the
+            page doesn't jump when the posts arrive (layout shift / CLS). */}
         {status === "loading" && (
-          <div className="flex items-center gap-3 py-16 text-[color:var(--color-muted-foreground)]">
+          <div className="flex min-h-screen items-start gap-3 py-16 text-[color:var(--color-muted-foreground)]">
             <div className="h-4 w-4 rounded-full border-2 border-[color:var(--color-purple-400)] border-t-transparent animate-spin shrink-0" />
             <span className="font-mono text-xs tracking-[0.2em] uppercase">
               {retryCount > 0 ? `Retrying… (${retryCount}/3)` : "Loading posts…"}

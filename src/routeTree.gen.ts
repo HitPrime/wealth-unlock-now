@@ -22,6 +22,7 @@ import { Route as OffersRouteImport } from './routes/offers'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PrivacyV20261012RouteImport } from './routes/privacy-v20261012'
 import { Route as PrivacyV20261116RouteImport } from './routes/privacy-v20261116'
+import { Route as PrivacyV20261118RouteImport } from './routes/privacy-v20261118'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SwellPointRouteImport } from './routes/swell-point'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -96,6 +97,11 @@ const PrivacyV20261116Route = PrivacyV20261116RouteImport.update({
   path: '/privacy-v20261116',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyV20261118Route = PrivacyV20261118RouteImport.update({
+  id: '/privacy-v20261118',
+  path: '/privacy-v20261118',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -151,6 +157,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/privacy-v20261012': typeof PrivacyV20261012Route
   '/privacy-v20261116': typeof PrivacyV20261116Route
+  '/privacy-v20261118': typeof PrivacyV20261118Route
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/swell-point': typeof SwellPointRoute
   '/terms': typeof TermsRoute
@@ -174,6 +181,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/privacy-v20261012': typeof PrivacyV20261012Route
   '/privacy-v20261116': typeof PrivacyV20261116Route
+  '/privacy-v20261118': typeof PrivacyV20261118Route
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/swell-point': typeof SwellPointRoute
   '/terms': typeof TermsRoute
@@ -198,6 +206,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/privacy-v20261012': typeof PrivacyV20261012Route
   '/privacy-v20261116': typeof PrivacyV20261116Route
+  '/privacy-v20261118': typeof PrivacyV20261118Route
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/swell-point': typeof SwellPointRoute
   '/terms': typeof TermsRoute
@@ -223,6 +232,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/privacy-v20261012'
     | '/privacy-v20261116'
+    | '/privacy-v20261118'
     | '/sitemap.xml'
     | '/swell-point'
     | '/terms'
@@ -246,6 +256,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/privacy-v20261012'
     | '/privacy-v20261116'
+    | '/privacy-v20261118'
     | '/sitemap.xml'
     | '/swell-point'
     | '/terms'
@@ -269,6 +280,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/privacy-v20261012'
     | '/privacy-v20261116'
+    | '/privacy-v20261118'
     | '/sitemap.xml'
     | '/swell-point'
     | '/terms'
@@ -293,6 +305,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   PrivacyV20261012Route: typeof PrivacyV20261012Route
   PrivacyV20261116Route: typeof PrivacyV20261116Route
+  PrivacyV20261118Route: typeof PrivacyV20261118Route
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SwellPointRoute: typeof SwellPointRoute
   TermsRoute: typeof TermsRoute
@@ -396,6 +409,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyV20261116RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy-v20261118': {
+      id: '/privacy-v20261118'
+      path: '/privacy-v20261118'
+      fullPath: '/privacy-v20261118'
+      preLoaderRoute: typeof PrivacyV20261118RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -469,6 +489,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   PrivacyV20261012Route: PrivacyV20261012Route,
   PrivacyV20261116Route: PrivacyV20261116Route,
+  PrivacyV20261118Route: PrivacyV20261118Route,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SwellPointRoute: SwellPointRoute,
   TermsRoute: TermsRoute,

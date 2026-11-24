@@ -116,15 +116,19 @@ export function CookieBanner() {
             style={{
               background: "none",
               border: "none",
-              color: "rgba(203,213,225,0.4)",
+              color: "rgba(203,213,225,0.7)",
               cursor: "pointer",
               fontSize: "18px",
               lineHeight: 1,
-              padding: "0 2px",
+              // 32px tap area (WCAG target size) without changing how the ✕ looks
+              minWidth: "32px",
+              minHeight: "32px",
+              margin: "-8px -8px -8px 0",
+              padding: 0,
               transition: "color 0.15s",
             }}
-            onMouseEnter={e => (e.currentTarget.style.color = "rgba(203,213,225,0.8)")}
-            onMouseLeave={e => (e.currentTarget.style.color = "rgba(203,213,225,0.4)")}
+            onMouseEnter={e => (e.currentTarget.style.color = "rgba(241,245,249,0.95)")}
+            onMouseLeave={e => (e.currentTarget.style.color = "rgba(203,213,225,0.7)")}
           >
             ✕
           </button>
@@ -145,7 +149,7 @@ export function CookieBanner() {
             target="_blank"
             rel="noopener noreferrer"
             style={{
-              color: "rgba(139,92,246,0.9)",
+              color: "rgb(184,160,255)", // light purple, readable on the dark banner (contrast > 7:1)
               textDecoration: "underline",
               textUnderlineOffset: "2px",
             }}
@@ -219,14 +223,16 @@ export function CookieBanner() {
             target="_blank"
             rel="noopener noreferrer"
             style={{
+              display: "inline-block",
+              padding: "6px 4px", // taller tap target on phones
               fontSize: "11px",
-              color: "rgba(139,92,246,0.6)",
+              color: "rgb(167,139,250)", // readable on the dark banner (contrast > 4.5:1)
               textDecoration: "none",
               fontFamily: "var(--font-mono)",
               letterSpacing: "0.05em",
             }}
-            onMouseEnter={e => (e.currentTarget.style.color = "rgba(139,92,246,0.9)")}
-            onMouseLeave={e => (e.currentTarget.style.color = "rgba(139,92,246,0.6)")}
+            onMouseEnter={e => (e.currentTarget.style.color = "rgb(221,214,254)")}
+            onMouseLeave={e => (e.currentTarget.style.color = "rgb(167,139,250)")}
           >
             Your Privacy Choices →
           </a>

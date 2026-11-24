@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { UserPlus, Tag, ShieldCheck } from "lucide-react";
 import logo from "@/assets/CassiusLogo.webp";
-import card from "@/assets/KastCard.png";
+import card from "@/assets/KastCard.webp";
 
 export const Route = createFileRoute("/K10US")({
   component: KastPage,
@@ -122,7 +122,8 @@ function KastPage() {
             className="relative group cursor-pointer transition-all duration-300 transform hover:scale-105 active:scale-95"
             aria-label="Get 10 USD Welcome Bonus on Kast">
             <div className="relative rounded-xl overflow-hidden shadow-xl shadow-purple-950/40 ring-2 ring-purple-500/20 group-hover:ring-purple-400/50 transition-all duration-300 w-[200px]">
-              <img src={card} alt="Kast Visa Platinum Card" className="w-full h-auto object-cover" />
+              {/* width/height reserve the card's space before it loads (no layout jump) */}
+              <img src={card} alt="Kast Visa Platinum Card" width={1000} height={551} className="w-full h-auto object-cover" />
               <div className="absolute inset-0 flex items-center justify-center">
                 <span className="bg-purple-600/90 group-hover:bg-purple-500 text-white font-bold text-xs px-5 py-2 rounded-full shadow-lg transition-colors duration-300">
                   Claim 10 USD →
