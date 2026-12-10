@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as K10USRouteImport } from './routes/K10US'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as BreakoutRouteImport } from './routes/breakout'
@@ -40,6 +41,11 @@ const IndexRoute = IndexRouteImport.update({
 const K10USRoute = K10USRouteImport.update({
   id: '/K10US',
   path: '/K10US',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -146,6 +152,7 @@ const VipRoute = VipRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/K10US': typeof K10USRoute
+  '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/blog': typeof BlogRoute
   '/breakout': typeof BreakoutRoute
@@ -170,6 +177,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/K10US': typeof K10USRoute
+  '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/blog': typeof BlogRoute
   '/breakout': typeof BreakoutRoute
@@ -195,6 +203,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/K10US': typeof K10USRoute
+  '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/blog': typeof BlogRoute
   '/breakout': typeof BreakoutRoute
@@ -221,6 +230,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/K10US'
+    | '/about'
     | '/admin'
     | '/blog'
     | '/breakout'
@@ -245,6 +255,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/K10US'
+    | '/about'
     | '/admin'
     | '/blog'
     | '/breakout'
@@ -269,6 +280,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/K10US'
+    | '/about'
     | '/admin'
     | '/blog'
     | '/breakout'
@@ -294,6 +306,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   K10USRoute: typeof K10USRoute
+  AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRoute
   BlogRoute: typeof BlogRoute
   BreakoutRoute: typeof BreakoutRoute
@@ -330,6 +343,13 @@ declare module '@tanstack/react-router' {
       path: '/K10US'
       fullPath: '/K10US'
       preLoaderRoute: typeof K10USRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -478,6 +498,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   K10USRoute: K10USRoute,
+  AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
   BlogRoute: BlogRoute,
   BreakoutRoute: BreakoutRoute,
