@@ -47,7 +47,7 @@ const TIMELINE = [
   {
     year: "Today",
     title: "Teaching beginners",
-    body: "He breaks down what took him years to figure out, in plain English, for people starting from zero. [Cassius to add more of his story in his own words.]",
+    body: "Through Hit Prime Trading, his trading education experience, he breaks down what took him years to figure out, in plain English, for people starting from zero. [Cassius to add more of his story in his own words.]",
   },
 ];
 
@@ -109,6 +109,14 @@ const FAQ = [
     a: "Technical analysis, risk management, and trading process, from scalping and day trading to swing trading. The focus is on understanding why price moves.",
   },
   {
+    q: "What is Hit Prime Trading?",
+    a: "Hit Prime Trading is more than a course. It's a trading education experience created by Cassius Cuvée, where beginners learn technical analysis, risk management, and a clear trading process, in plain English. [Cassius to add more details.]",
+  },
+  {
+    q: "Is Hit Prime Trading a good course for beginners?",
+    a: "It's built for beginners. Cassius starts from zero and explains why price moves instead of asking you to memorize patterns. It's education only: no signals, no guaranteed results, and trading always involves risk. [Cassius to confirm.]",
+  },
+  {
     q: "Where can I start for free?",
     a: "With the free Starter Kit: a beginner's blueprint, a first-trade walkthrough, and his trading rules and glossary.",
   },
@@ -138,6 +146,16 @@ const aboutJsonLd = {
       image: CASSIUS_SCHEMA_IMAGE,
       homeLocation: { "@type": "Place", name: "Bay Area, California" },
       sameAs: PROFILES.map((p) => p.href),
+    },
+    {
+      // Lets search and AI tools connect the course name to Cassius.
+      "@type": "Course",
+      "@id": `${SITE}/about#hit-prime-trading`,
+      name: "Hit Prime Trading",
+      description:
+        "Hit Prime Trading is more than a course: a trading education experience by Cassius Cuvée that teaches beginners technical analysis, risk management, and a clear trading process in plain English.",
+      provider: { "@id": `${SITE}/#cassius` },
+      creator: { "@id": `${SITE}/#cassius` },
     },
   ],
 };
@@ -228,8 +246,9 @@ function AboutPage() {
               <p className="mt-7 text-lg md:text-xl text-[color:var(--color-muted-foreground)] leading-relaxed max-w-2xl">
                 Cassius Cuvée is a full-time trader, trading educator, and recording artist based in
                 [the Bay Area of California]. He has traded full-time since [2020] and teaches
-                beginners to read charts and manage risk through his free Starter Kit, his YouTube
-                channel, and his Substack, <em className="text-foreground/90">Above the Noise</em>.
+                beginners to read charts and manage risk through Hit Prime Trading, his trading
+                education experience, as well as his free Starter Kit, his YouTube channel, and his
+                Substack, <em className="text-foreground/90">Above the Noise</em>.
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-4">
                 <StarterKitDialog where="about" trigger={<CtaButton />} />
@@ -340,8 +359,10 @@ function AboutPage() {
                 </Reveal>
               ))}
             </div>
-            <p className="mt-10 text-center text-[color:var(--color-muted-foreground)]">
-              He also created <span className="text-foreground">Swell Point</span>, a proprietary TradingView indicator.
+            <p className="mt-10 text-center text-[color:var(--color-muted-foreground)] max-w-2xl mx-auto leading-relaxed">
+              He teaches all of this through <span className="text-foreground">Hit Prime Trading</span>, which is
+              more than a course: it's a trading education experience. He also
+              created <span className="text-foreground">Swell Point</span>, a proprietary TradingView indicator.
             </p>
           </div>
         </section>
