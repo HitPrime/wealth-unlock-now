@@ -36,7 +36,7 @@ export function Hero() {
         sizes="100vw"
         width={1671}
         height={941}
-        alt="Rising candlestick chart on a purple background"
+        alt="Candlestick chart on a purple background"
         className="absolute inset-0 -z-20 h-full w-full object-cover object-[70%] md:object-center"
         style={enter("hero-zoom", 1.4)}
         loading="eager"

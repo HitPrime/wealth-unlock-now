@@ -13,12 +13,12 @@ export const Route = createFileRoute("/breakout")({
       {
         name: "description",
         content:
-          "An overview of Breakout — transparent rules, wide market access, and flexible evaluation paths. Informational page by Cassius Cuvée.",
+          "An overview of Breakout: its evaluation rules, market access, and evaluation paths. Informational page by Cassius Cuvée.",
       },
-      { name: "keywords", content: "Breakout, trading platform, ggrf7w, evaluation, Cassius Cuvée" },
+      { name: "keywords", content: "Breakout, trading platform, evaluation, Cassius Cuvée" },
       { name: "robots", content: "index, follow" },
       { property: "og:title", content: "Learn About Breakout | Cassius Cuvée" },
-      { property: "og:description", content: "An overview of Breakout — transparent rules, wide market access, and flexible evaluation paths." },
+      { property: "og:description", content: "An overview of Breakout: its evaluation rules, market access, and evaluation paths." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://www.cassiuscuvee.com/breakout" },
       { property: "og:site_name", content: "Cassius Cuvée" },
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/breakout")({
       { property: "og:image:alt", content: "Learn about Breakout with Cassius Cuvée" },
       { name: "twitter:image", content: "https://www.cassiuscuvee.com/og/og-breakout.jpg" },
       { name: "twitter:title", content: "Learn About Breakout | Cassius Cuvée" },
-      { name: "twitter:description", content: "An overview of Breakout — transparent rules, wide market access, and flexible evaluation paths." },
+      { name: "twitter:description", content: "An overview of Breakout: its evaluation rules, market access, and evaluation paths." },
     ],
     links: [
       { rel: "canonical", href: "https://www.cassiuscuvee.com/breakout" },
@@ -56,8 +56,8 @@ function BreakoutPage() {
     },
     {
       number: "02",
-      title: "Transparent Rules",
-      description: "Straightforward evaluation guidelines",
+      title: "Rules Overview",
+      description: "An overview of the evaluation guidelines",
       icon: ShieldCheck,
     },
     {
